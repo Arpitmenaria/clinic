@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🐾 Veterinary Scheduling Dashboard
 
-## Getting Started
+A multi-tenant veterinary clinic scheduling dashboard built using **Next.js (App Router)** and **TypeScript**.
 
-First, run the development server:
+This project demonstrates service listing, dynamic filtering, and appointment booking integration with mock NestJS APIs.
+
+---
+
+## 🚀 Tech Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Mock API Integration (Simulating NestJS backend)
+
+---
+
+## 🌍 Working URL
+
+After running the project locally, open:
+
+http://localhost:3000/clinic?clinicId=clinic_abc
+
+---
+
+## ✨ Features Implemented
+
+### ✅ Part 1: Service Listing & Filtering
+- Fetch clinic services using `clinicId` from URL search params
+- Display services as cards with:
+  - Name
+  - Price (formatted using clinic currency)
+  - Duration
+  - Category
+  - Available slots
+- Filter by:
+  - Category (All / Checkup / Vaccination / Surgery)
+  - Service name (search input)
+- Combined filtering (search + category)
+- Graceful error and empty states
+
+---
+
+### ✅ Part 2: Appointment Booking Flow
+- "Book Now" button disabled if service is unavailable
+- Booking form includes:
+  - Pet Name
+  - Owner Name
+  - Owner Phone
+  - Slot selector (from available slots)
+- On submit:
+  - Calls mocked `POST /api/appointments`
+  - Displays success message with appointment ID
+- After successful booking:
+  - Booked slot is removed from the UI
+
+---
+
+### ✅ Part 3: Multi-Tenant Awareness
+- Clinic name displayed in header
+- Currency displayed and used for price formatting
+- Supports dynamic `clinicId` via URL parameter
+
+---
+
+## 📦 Demo Data
+
+Currently, the application uses **mock/demo data** to simulate the NestJS backend APIs.
+
+This ensures:
+- The project runs independently without requiring a backend server.
+- Easy setup and testing.
+- Clean demonstration of frontend architecture and API integration patterns.
+
+Mocked endpoints:
+- `GET /api/services`
+- `POST /api/appointments`
+
+---
+
+## 🛠️ Setup Instructions
+
+1. Clone the repository:
 
 ```bash
+git clone https://github.com/Arpitmenaria/clinic.git
+
+Install dependencies:
+npm install
+
+Start the development server:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open in browser:
+http://localhost:3000/clinic?clinicId=clinic_abc
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Architecture Notes
+Uses Next.js App Router with proper server/client component separation.
+Strong TypeScript typing (no any usage).
+Server component fetches clinic data.
+Client components handle filtering and booking state.
+UI updates dynamically after booking without full refresh.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Assumptions
+Backend APIs are assumed to exist in production.
+For this assessment, APIs are mocked to focus on frontend integration and architecture.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
